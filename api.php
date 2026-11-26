@@ -14,6 +14,7 @@ if ($method === 'GET') {
 }
 if ($method !== 'PUT') { http_response_code(405); header('Allow: GET, PUT'); echo json_encode(['error' => 'Método não permitido.']); exit; }
 $raw = file_get_contents('php://input');
+if ($raw === false || strlen($raw) > 1048576) { http_response_code(413); echo json_encode(['error' => 'Envio muito grande.']); exit; }
 $payload = json_decode($raw ?: '', true);
 if (!is_array($payload) || !isset($payload['students'], $payload['classes'], $payload['records']) || !is_array($payload['students']) || !is_array($payload['classes']) || !is_array($payload['records'])) {
     http_response_code(400); echo json_encode(['error' => 'Dados inválidos.']); exit;
